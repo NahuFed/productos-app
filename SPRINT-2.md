@@ -1,6 +1,6 @@
-📦 Sprint 2 – Historias de Usuario (reformuladas)
+📦 Sprint 2 – Historias de Usuario 
 
-🧩 HU1 – Validación de datos en backend
+🧩 HU1 – Validación de datos en backend (backend)
 Historia de Usuario
 
 Como usuario,
@@ -21,7 +21,7 @@ Se devuelve un mensaje de error claro
 No se guardan datos inválidos
 
 
-🧩 HU2 – Manejo de errores de la API
+🧩 HU2 – Manejo de errores de la API (backend)
 Historia de Usuario
 
 Como desarrollador frontend,
@@ -46,7 +46,7 @@ Se devuelve 404
 No se exponen errores internos sin procesar
 
 
-🧩 HU3 – Validación de formularios en frontend
+🧩 HU3 – Validación de formularios en frontend (frontend)
 Historia de Usuario
 
 Como usuario,
@@ -62,7 +62,7 @@ No se realiza la request al backend si hay errores
 El usuario puede corregir los datos fácilmente
 
 
-🧩 HU4 – Feedback visual al usuario
+🧩 HU4 – Feedback visual al usuario (frontend)
 Historia de Usuario
 
 Como usuario,
@@ -85,7 +85,7 @@ Los mensajes son claros y comprensibles
 Los mensajes se actualizan o desaparecen correctamente
 
 
-🧩 HU5 – Confirmación de eliminación
+🧩 HU5 – Confirmación de eliminación (frontend)
 Historia de Usuario
 
 Como usuario,
@@ -109,7 +109,7 @@ La lista se actualiza luego de la eliminación
 Se informa el resultado de la acción
 
 
-🧩 HU6 – Uso de errores personalizados
+🧩 HU6 – Uso de errores personalizados (backend)
 Historia de Usuario
 
 Como desarrollador,
