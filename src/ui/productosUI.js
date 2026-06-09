@@ -69,10 +69,17 @@ export async function handleFormSubmit(event) {
     await updateProducto(parseInt(editingId), newProducto)
     resetFormulario()
   } else {
-    const productoAgregado = await postProducto(newProducto)
-    if (productoAgregado) {
+    try{
+      const productoAgregado = await postProducto(newProducto)
+      if (productoAgregado) {
       productos.push(productoAgregado)
+      alert('Producto agregado exitosamente.')
+      }
+    }    
+    catch(error) {
+      alert(`Error al agregar el producto: ${error.message || error}`)
     }
+  
     resetFormulario()
   }
   

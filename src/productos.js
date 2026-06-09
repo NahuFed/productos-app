@@ -1,10 +1,17 @@
 // Importar los módulos por responsabilidad
 import { getProductos, getCategorias } from './api/productosApi.js'
+import { logout } from './api/authApi.js'
 import { setProductos, renderProductos, llenarCategorias, inicializarListeners } from './ui/productosUI.js'
 
 // Función principal para inicializar la aplicación
 async function inicializarApp() {
   try {
+    const logoutBtn = document.getElementById('logout-btn')
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', logout)
+    }
+
     // Cargar categorías en el formulario
     const categorias = await getCategorias()
     llenarCategorias(categorias)

@@ -1,9 +1,12 @@
 //importamos la URL de la API desde las variables de entorno o usamos un valor por defecto si no está definida
-
+import {parseResponse} from '../utils/http.js'
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
 // Funciones para comunicarse con la API
 
+//recuperamos el token del localStorage para incluirlo en las peticiones que lo requieran, como la creación de productos. Si no hay token, se establece como null. Esto permite manejar la autenticación en la aplicación y asegurar que solo los usuarios autenticados puedan realizar ciertas acciones.
+let token = localStorage.getItem('token') || null
 
+//to do: reutilizar la funcion parseResponse para manejar las respuestas de la API en todas las funciones, esto permitirá centralizar el manejo de errores y asegurar que se procesen correctamente las respuestas de la API en toda la aplicación. Actualmente, solo algunas funciones utilizan parseResponse, mientras que otras manejan las respuestas de manera diferente, lo que puede llevar a inconsistencias en el manejo de errores y en la forma en que se procesan los datos devueltos por la API.
 export async function getProductos() {
   try {
     const response = await fetch(`${API_URL}/products`)
@@ -29,19 +32,12 @@ export async function getCategorias() {
 }
 
 export async function postProducto(producto) {
-  try {
     const response = await fetch(`${API_URL}/products`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json','x-token' : token },
       body: JSON.stringify(producto)
     })
-    const newProducto = await response.json()
-    alert('Producto agregado exitosamente.')
-    return newProducto
-  } catch (error) {
-    console.error('Error adding producto:', error)
-    return null
-  }
+    return await parseResponse(response)
 }
 
 export async function deleteProducto(id) {
@@ -80,3 +76,4 @@ export async function getProductoById(id) {
     return null
   }
 }
+
