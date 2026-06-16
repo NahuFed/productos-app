@@ -5,9 +5,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Productos</title>
 	</head>
-	<body>
-		<div id="app">
-			<button type="button" id="logout-btn">Cerrar sesión</button>
+	<body class="protected-page auth-checking">
+		<main class="route-loading" aria-live="polite">
+			<p>Verificando sesión...</p>
+		</main>
+		<div id="app" class="protected-app protected-shell">
 			<form id="product-form">
 				<input type="text" id="product-name" placeholder="Nombre del producto" required />
 				<input type="number" id="product-price" placeholder="Precio" required />

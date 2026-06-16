@@ -4,12 +4,45 @@ import { getProductoById, updateProducto, deleteProducto, postProducto } from '.
 import { validarFormulario } from '../utils/validaciones.js'
 
 let productos = []
+let canManageProducts = false
 
 // Referencias a elementos del DOM
 const tablaProductos = document.getElementById('productos')
 const btnProduct = document.getElementById('btn-product')
 const editingIdInput = document.getElementById('editing-id')
 const productForm = document.getElementById('product-form')
+const tableHeaderRow = document.querySelector('table thead tr')
+
+export function setProductPermissions(role) {
+  canManageProducts = role === 'ADMIN' || role === 'SUPERADMIN'
+
+  if (productForm) {
+    productForm.hidden = !canManageProducts
+  }
+
+  if (!canManageProducts && btnProduct) {
+    btnProduct.textContent = 'Agregar Producto'
+  }
+
+  renderTableHeader()
+}
+
+function renderTableHeader() {
+  if (!tableHeaderRow) return
+
+  tableHeaderRow.innerHTML = canManageProducts
+    ? `
+      <th>Producto</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Acciones</th>
+    `
+    : `
+      <th>Producto</th>
+      <th>Precio</th>
+      <th>Stock</th>
+    `
+}
 
 export function setProductos(data) {
   productos = data
@@ -17,6 +50,7 @@ export function setProductos(data) {
 
 export function renderProductos() {
   tablaProductos.innerHTML = ''
+  renderTableHeader()
 
   productos.forEach(producto => {
     const productoCard = document.createElement('tr')
@@ -25,10 +59,12 @@ export function renderProductos() {
       <td>${producto.name}</td>  
       <td>${producto.price}</td>
       <td>${producto.quantity}</td>
+      ${canManageProducts ? `
       <td>
         <button class="edit-btn" data-id="${producto.id}" data-action="edit">Editar</button>
         <button class="delete-btn" data-id="${producto.id}" data-action="delete">Eliminar</button>
       </td>
+      ` : ''}
     `
     tablaProductos.appendChild(productoCard)
   })
@@ -45,6 +81,10 @@ export function llenarCategorias(categorias) {
 }
 
 export async function handleFormSubmit(event) {
+  if (!canManageProducts) {
+    return
+  }
+
   event.preventDefault()
   
   const name = document.getElementById('product-name').value
@@ -77,7 +117,8 @@ export async function handleFormSubmit(event) {
       }
     }    
     catch(error) {
-      alert(`Error al agregar el producto: ${error.message || error}`)
+  
+       alert(`Error al agregar el producto: ${error.message || error}`)
     }
   
     resetFormulario()
@@ -93,6 +134,10 @@ function resetFormulario() {
 }
 
 export async function handleTablaClick(event) {
+  if (!canManageProducts) {
+    return
+  }
+
   const button = event.target.closest('button')
   if (!button) return
 
@@ -100,10 +145,12 @@ export async function handleTablaClick(event) {
   const action = button.getAttribute('data-action')
 
   if (action === 'delete') {
-    const resultado = await deleteProducto(id)
-    if (resultado) {
-      productos = productos.filter(p => p.id !== id)
-      renderProductos()
+    if (confirm('¿Está seguro de que desea eliminar este producto?')) {
+      const resultado = await deleteProducto(id)
+      if (resultado) {
+        productos = productos.filter(p => p.id !== id)
+        renderProductos()
+      }
     }
   } else if (action === 'edit') {
     await prepararEditarProducto(id)
@@ -125,6 +172,10 @@ export async function prepararEditarProducto(id) {
 
 // Inicializar listeners
 export function inicializarListeners() {
+  if (!canManageProducts) {
+    return
+  }
+
   productForm.addEventListener('submit', handleFormSubmit)
   tablaProductos.addEventListener('click', handleTablaClick)
 }

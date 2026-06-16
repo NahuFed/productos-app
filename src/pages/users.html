@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usuarios</title>
+  </head>
+  <body class="protected-page auth-checking">
+    <main class="route-loading" aria-live="polite">
+      <p>Verificando sesión...</p>
+    </main>
+    <div id="app" class="protected-app protected-shell">
+      <form id="user-form" class="management-form">
+        <input type="email" id="user-email" placeholder="Email" required />
+        <input type="password" id="user-password" placeholder="Contraseña" required />
+        <select id="user-role" required>
+          <option value="USER">USER</option>
+          <option value="ADMIN">ADMIN</option>
+          <option value="SUPERADMIN">SUPERADMIN</option>
+        </select>
+        <input type="hidden" id="editing-user-id" value="" />
+        <button type="submit" id="btn-user">Crear usuario</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="users"></tbody>
+      </table>
+    </div>
+    <script type="module" src="/src/users.js"></script>
+  </body>
+</html>

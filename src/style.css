@@ -33,3 +33,244 @@ form button{
     cursor: pointer;
     width: 150px;
 }
+
+.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4ecf7 100%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.auth-card {
+    width: min(92vw, 420px);
+    padding: 32px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.auth-form {
+    width: 100%;
+}
+
+.auth-form input,
+.auth-form button,
+.secondary-button {
+    width: 100%;
+}
+
+.auth-form input {
+    box-sizing: border-box;
+}
+
+.secondary-button {
+    margin-top: 12px;
+    padding: 10px;
+    font-size: 16px;
+    background-color: transparent;
+    color: #1f2937;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.protected-page {
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.protected-page.auth-checking .protected-app {
+    visibility: hidden;
+}
+
+.route-loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    color: #334155;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+.unauthorized-page {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffe4e6 100%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.unauthorized-card {
+    width: min(92vw, 480px);
+    padding: 32px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.unauthorized-card h1 {
+    margin-top: 0;
+}
+
+.unauthorized-card p {
+    color: #475569;
+    line-height: 1.5;
+}
+
+.primary-button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #1d4ed8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.error-page {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 55%, #fff1f2 100%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.error-card {
+    width: min(92vw, 520px);
+    padding: 36px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+    text-align: center;
+}
+
+.error-code {
+    margin: 0 0 8px;
+    font-size: 4rem;
+    line-height: 1;
+    font-weight: 700;
+    color: #1d4ed8;
+}
+
+.error-card h1 {
+    margin: 0 0 12px;
+}
+
+.error-card p {
+    margin: 0;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.error-actions {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.secondary-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    color: #1f2937;
+    text-decoration: none;
+    background: #fff;
+}
+
+.protected-shell {
+    width: min(1200px, calc(100vw - 32px));
+    margin: 0 auto;
+    padding: 24px 0 48px;
+}
+
+.app-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+    backdrop-filter: blur(10px);
+}
+
+.app-navbar__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.app-navbar__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.app-navbar__role {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.app-navbar__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.app-navbar__link,
+.app-navbar__logout {
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #0f172a;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.app-navbar__link.is-active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: white;
+}
+
+.app-navbar__logout {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: white;
+}
+
+.management-form {
+    background: rgba(255, 255, 255, 0.86);
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    margin-bottom: 24px;
+}
+
+.protected-shell table {
+    background: rgba(255, 255, 255, 0.86);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}

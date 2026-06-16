@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
+import { clearAuthToken, redirectToLogin, setAuthToken } from '../utils/authGuard.js'
+
+const API_URL = import.meta.env?.VITE_API_URL || 'http://localhost:3000/api'
 
 
 export async function login(email, password) {
@@ -12,7 +14,7 @@ export async function login(email, password) {
             throw new Error('Error during login')
         }
         const result = await response.json()
-        localStorage.setItem('token', result?.token)
+        setAuthToken(result?.token)
         return result
     } catch (error) {
         console.error('Error during login:', error)
@@ -20,12 +22,12 @@ export async function login(email, password) {
     }
 }
 
-export async function register(name, email, password) {
+export async function register(email, password) {
     try {
         const response = await fetch(`${API_URL}/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, password })
+            body: JSON.stringify({ email, password })
         })
         if (!response.ok) {
             throw new Error('Error during registration')
@@ -38,6 +40,6 @@ export async function register(name, email, password) {
 }
 
 export function logout() {
-    localStorage.removeItem('token')
-    window.location.href = '/index.html'
+    clearAuthToken()
+    redirectToLogin()
 }

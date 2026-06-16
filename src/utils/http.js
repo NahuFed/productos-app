@@ -20,6 +20,7 @@ export async function parseResponse(response) {
     throw new Error('Invalid server response');
   }
 
+  //en el caso de que sea un estado 300 o 400, la API devuelve un mensaje de error en el body, por eso se parsea el body antes de verificar el estado de la respuesta, para poder mostrar ese mensaje de error al usuario en caso de que la respuesta no sea exitosa.
   if (!response.ok) {
     //borrar el console.log cuando se termine de testear la función, lo dejo para ver el mensaje de error que devuelve la API
     console.log('Respuesta de la Api', data);

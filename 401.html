@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Sesión no disponible</title>
+  </head>
+  <body class="unauthorized-page">
+    <main class="unauthorized-card" id="unauthorized-card">
+      <h1>Sesión expirada o no autenticada</h1>
+      <p id="unauthorized-message">Tu sesión no es válida en este momento. Serás redirigido al login en <strong id="redirect-countdown">5</strong> segundos.</p>
+      <button type="button" id="go-login-now" class="primary-button">Ir al login ahora</button>
+    </main>
+    <script type="module" src="/src/unauthorized.js"></script>
+  </body>
+</html>

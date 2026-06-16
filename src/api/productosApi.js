@@ -1,16 +1,22 @@
 //importamos la URL de la API desde las variables de entorno o usamos un valor por defecto si no está definida
 import {parseResponse} from '../utils/http.js'
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
+import { getAuthToken } from '../utils/authGuard.js'
+const API_URL = import.meta.env?.VITE_API_URL || 'http://localhost:3000/api'
 // Funciones para comunicarse con la API
 
-//recuperamos el token del localStorage para incluirlo en las peticiones que lo requieran, como la creación de productos. Si no hay token, se establece como null. Esto permite manejar la autenticación en la aplicación y asegurar que solo los usuarios autenticados puedan realizar ciertas acciones.
-let token = localStorage.getItem('token') || null
+function getAuthHeaders() {
+  const token = getAuthToken()
+
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 //to do: reutilizar la funcion parseResponse para manejar las respuestas de la API en todas las funciones, esto permitirá centralizar el manejo de errores y asegurar que se procesen correctamente las respuestas de la API en toda la aplicación. Actualmente, solo algunas funciones utilizan parseResponse, mientras que otras manejan las respuestas de manera diferente, lo que puede llevar a inconsistencias en el manejo de errores y en la forma en que se procesan los datos devueltos por la API.
 export async function getProductos() {
   try {
-    const response = await fetch(`${API_URL}/products`)
-    const data = await response.json()
+    const response = await fetch(`${API_URL}/products`, {
+      headers: getAuthHeaders(),
+    })
+    const data = await parseResponse(response)
     console.log('Productos fetched:', data)
     return data
   } catch (error) {
@@ -21,8 +27,10 @@ export async function getProductos() {
 
 export async function getCategorias() {
   try {
-    const response = await fetch(`${API_URL}/categories`)
-    const data = await response.json()
+    const response = await fetch(`${API_URL}/categories`, {
+      headers: getAuthHeaders(),
+    })
+    const data = await parseResponse(response)
     console.log('Categorías fetched:', data)
     return data
   } catch (error) {
@@ -34,7 +42,7 @@ export async function getCategorias() {
 export async function postProducto(producto) {
     const response = await fetch(`${API_URL}/products`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json','x-token' : token },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify(producto)
     })
     return await parseResponse(response)
@@ -42,7 +50,11 @@ export async function postProducto(producto) {
 
 export async function deleteProducto(id) {
   try {
-    await fetch(`${API_URL}/products/${id}`, { method: 'DELETE' })
+    const response = await fetch(`${API_URL}/products/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    })
+    await parseResponse(response)
     alert('Producto eliminado exitosamente.')
     return true
   } catch (error) {
@@ -53,11 +65,12 @@ export async function deleteProducto(id) {
 
 export async function updateProducto(id, productoEditado) {
   try {
-    await fetch(`${API_URL}/products/${id}`, {
+    const response = await fetch(`${API_URL}/products/${id}`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify(productoEditado)
     })
+    await parseResponse(response)
     alert('Producto editado exitosamente.')
     return true
   } catch (error) {
@@ -68,8 +81,10 @@ export async function updateProducto(id, productoEditado) {
 
 export async function getProductoById(id) {
   try {
-    const response = await fetch(`${API_URL}/products/${id}`)
-    const producto = await response.json()
+    const response = await fetch(`${API_URL}/products/${id}`, {
+      headers: getAuthHeaders(),
+    })
+    const producto = await parseResponse(response)
     return producto
   } catch (error) {
     console.error('Error fetching producto by ID:', error)

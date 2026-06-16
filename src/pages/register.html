@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="/src/style.css" />
+		<title>Registro</title>
+	</head>
+	<body class="auth-page">
+		<main class="auth-card">
+			<h1>Crear cuenta</h1>
+			<form id="register-form" class="auth-form">
+				<input type="text" id="name" name="name" placeholder="Nombre completo" required />
+				<input type="text" id="email" name="email" placeholder="Email" required />
+				<input type="password" id="password" name="password" placeholder="Contraseña" required />
+				<button type="submit">Registrarme</button>
+			</form>
+			<button type="button" id="login-btn" class="secondary-button">Ya tengo una cuenta</button>
+		</main>
+		<script type="module" src="/src/register.js"></script>
+	</body>
+</html>

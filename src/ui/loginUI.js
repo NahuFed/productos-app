@@ -3,10 +3,17 @@ import { validarLogin } from '../utils/validaciones.js'
 
 export function inicializarLogin() {
     const loginForm = document.getElementById('login-form')
+    const registerBtn = document.getElementById('register-btn')
 
     if (!loginForm) return
 
     loginForm.addEventListener('submit', loginHandler)
+
+    if (registerBtn) {
+        registerBtn.addEventListener('click', () => {
+            window.location.href = '/register'
+        })
+    }
 }
 
 async function loginHandler(event) {
@@ -23,7 +30,7 @@ async function loginHandler(event) {
     const result = await login(email, password)
 
     if (result) {        
-        window.location.href = '/src/pages/productos.html'
+        window.location.href = '/productos'
     } else {
         alert('Error al iniciar sesión. Verifica tus credenciales.')
     }
